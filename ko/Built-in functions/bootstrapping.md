@@ -1,12 +1,12 @@
-# [초기 구현 단계(부트스트랩핑)](#bootstrapping)
+# [부트스트래핑](#bootstrapping)
 
-현시점의 구현에서는 프로그램 초기 구현 단계에서 유용하게 사용할 수 있는 몇 가지 내장 함수를 제공한다. 이 함수들은 스펙의 완성도를 높이기 위해 추가된 것이며 이후 버전의 내장 함수에서 제외될 가능성이 있다. 이 함수들은 결과를 반환하지 않는다.
+현재 구현체는 부트스트래핑 과정에서 유용한 몇 가지 내장 함수를 제공한다. 이 함수들은 명세의 완결성을 위해 문서화되어 있으나 언어에 계속 남아 있을지는 보장되지 않는다. 이 함수들은 결과를 반환하지 않는다.
 
-```go
-함수명   동작
+<pre class="grammar">
+Function   Behavior
 
-print      모든 인자들을 출력한다; 인자들의 포맷팅은 구현에 따라 다르다
-println    print와 유사하지만 출력되는 인자들 사이에 공백이 추가되며 끝에 뉴라인(newline)을 추가해서 출력한다
-```
+print      prints all arguments; formatting of arguments is implementation-specific
+println    like print but prints spaces between arguments and a newline at the end
+</pre>
 
-구현 제한: `print`와 `println`은 모든 타입을 인자로 허용할 필요는 없지만, 불리언, 숫자, 문자열 [타입](/Types)의 출력은 반드시 지원해야 한다.
+구현 제한: `print`와 `println`은 임의의 인자 타입을 모두 허용할 필요는 없지만, 불리언, 숫자, 문자열 [타입](/Types/)의 출력은 반드시 지원해야 한다.

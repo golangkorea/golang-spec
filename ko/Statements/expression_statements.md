@@ -1,16 +1,16 @@
-# [식 구문](#expression-statements)
+# [식 문](#expression-statements)
 
-명시된 내장함수를 제외하고, 함수와 메서드 [호출](/Expressions/calls.html) 그리고 [수신 연산](/Expressions/receive_operator.html)은 구문의 맥락안에 나타날 수 있다. 그러한 구문들에는 괄호를 사용할 수 있다.
+특정한 내장 함수를 제외하고, 함수와 메서드 [호출](/Expressions/calls.html) 및 [수신 연산](/Expressions/receive_operator.html)은 문 맥락에 나타날 수 있다. 이러한 문은 괄호로 묶을 수 있다.
 
-<pre>
+<pre class="ebnf">
 <a id="ExpressionStmt">ExpressionStmt</a> = <a href="/Expressions/operators.html#Expression">Expression</a> .
 </pre>
 
-다음의 내장 함수들은 구문 맥락에서 사용이 허락되지 않는다.
+다음 내장 함수들은 문 맥락에서 허용되지 않는다:
 
 ```go
-append cap complex imag len make new real
-unsafe.Alignof unsafe.Offsetof unsafe.Sizeof
+append cap complex imag len make max min new real
+unsafe.Add unsafe.Alignof unsafe.Offsetof unsafe.Sizeof unsafe.Slice unsafe.SliceData unsafe.String unsafe.StringData
 ```
 
 ```go
@@ -18,5 +18,5 @@ h(x+y)
 f.Close()
 <-ch
 (<-ch)
-len("foo")  // 만약 len이 내장 함수라면 허용되지 않는다
+len("foo")  // len이 내장 함수라면 허용되지 않음
 ```

@@ -1,20 +1,21 @@
 # [미리 선언된 식별자](#predeclared-identifiers)
 
-[Go 소스 코드 전체](/Blocks/)에서 사용할 수 있는 미리 선언된 식별자 목록은 다음과 같다:
+다음 식별자들은 [유니버스 블록](/Blocks/)에 암묵적으로 선언된다 [[Go 1.18](/Appendix/language_versions.html#go-118)] [[Go 1.21](/Appendix/language_versions.html#go-121)]:
 
-```go
+<pre class="grammar">
 Types:
- bool byte complex64 complex128 error float32 float64
- int int8 int16 int32 int64 rune string
- uint uint8 uint16 uint32 uint64 uintptr
+	any bool byte comparable
+	complex64 complex128 error float32 float64
+	int int8 int16 int32 int64 rune string
+	uint uint8 uint16 uint32 uint64 uintptr
 
 Constants:
- true false iota
+	true false iota
 
 Zero value:
- nil
+	nil
 
 Functions:
- append cap close complex copy delete imag len
- make new panic print println real recover
-```
+	append cap clear close complex copy delete imag len
+	make max min new panic print println real recover
+</pre>

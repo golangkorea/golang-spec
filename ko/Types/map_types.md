@@ -1,13 +1,13 @@
 # [map 타입](#map-types)
 
-map은 순서없이 구성된 단일 타입 요소들의 그룹이며, 요소의 타입은 요소 타입(element type)이라고 부른다. map에서는 키 타입(key type)의 고유한 *키*를 이용해 요소에 접근할 수 있다. 초기화되지 않은 map의 값은 `nil`이다.
+map은 요소 타입(element type)이라 불리는 한 타입의 요소들이 순서 없이 모여 있는 그룹으로, 키 타입(key type)이라 불리는 다른 타입의 고유한 *키(key)* 집합으로 색인된다. 초기화되지 않은 map의 [값](/Properties%20of%20types%20and%20values/representation_of_values.html)은 `nil`이다.
 
-<pre>
-<a id="MapType">MapType</a>     = "map" "[" <a href="#KeyType">KeyType</a> "]" <a href="/Types/array_types.html#ElementType">ElementType</a> .
-<a id="KeyType">KeyType</a>     = <a href="/Types/#Type">Type</a> .
+<pre class="ebnf">
+<a id="MapType">MapType</a> = "map" "[" <a href="#KeyType">KeyType</a> "]" <a href="/Types/array_types.html#ElementType">ElementType</a> .
+<a id="KeyType">KeyType</a> = <a href="/Types/#Type">Type</a> .
 </pre>
 
-피연산자인 키의 타입은 [비교 연산자](/Expressions/comparison_operators.html)인 `==`와 `!=`을 완전히 지원해야 한다; 때문에 키 타입으로 함수, map, 또는 슬라이스를 사용할 수 없다. 키가 인터페이스 타입인 경우는 동적으로 정해지는 값들에 대해 비교 연산자들을 사용할 수 있어야 한다; 그렇지 않을 경우 [런타임 패닉](/Run-time%20panics/)을 초래한다.
+키 타입의 피연산자에 대해서는 [비교 연산자](/Expressions/comparison_operators.html) `==`와 `!=`가 완전히 정의되어 있어야 한다. 따라서 키 타입은 함수, map, 슬라이스일 수 없다. 키 타입이 인터페이스 타입인 경우, 이러한 비교 연산자들은 동적 키 값에 대해 정의되어 있어야 하며, 그렇지 않으면 [런타임 패닉](/Run-time%20panics/)이 발생한다.
 
 ```go
 map[string]int
@@ -15,13 +15,13 @@ map[*T]struct{ x, y float64 }
 map[string]interface{}
 ```
 
-map `m`에 대한 길이는 내장 함수인 [len](/Built-in%20functions/length_and_capacity.html)을 이용해 구할 수 있으며, 이 길이는 프로그램 실행 중 변경될 수 있다. 프로그램 실행 중 [할당(assignments)](/Statements/assignments.html)을 이용해 새로운 요소를 추가할 수 있으며, [인덱스 식(index expressions)](/Expressions/index_expressions.html)을 이용해 요소에 접근할 수 있다; 내장 함수인 [`delete`](/Built-in%20functions/deletion_of_map_elements.html)를 사용해 요소를 삭제할 수도 있다.
+map 요소의 개수를 map의 길이라고 한다. map `m`의 길이는 내장 함수 [`len`](/Built-in%20functions/length_and_capacity.html)을 사용하여 알아낼 수 있으며 실행 중에 바뀔 수 있다. 실행 중에 [할당](/Statements/assignment_statements.html)을 사용하여 요소를 추가하고 [인덱스 식](/Expressions/index_expressions.html)으로 요소를 조회할 수 있으며, [`delete`](/Built-in%20functions/deletion_of_map_elements.html) 및 [`clear`](/Built-in%20functions/clear.html) 내장 함수로 요소를 제거할 수 있다.
 
-내장 함수인 [`make`](/Built-in%20functions/making_slices,_maps_and_channels.html)를 이용해 새로운 empty map을 만들 수 있다. make 함수의 인자로는 map 타입을 전달하고, 추가인자로 용량(capacity)을 사용할 수 있다.
+새롭고 비어 있는 map 값은 내장 함수 [`make`](/Built-in%20functions/making_slices,_maps_and_channels.html)를 사용하여 만들 수 있으며, 이 함수는 map 타입과 선택적인 용량 힌트(capacity hint)를 인자로 받는다:
 
 ```go
 make(map[string]int)
 make(map[string]int, 100)
 ```
 
-map의 크기는 초기에 설정된 용량(capacity)에 의해 결정되지 않는다. `nil` map인 경우를 제외하고는 저장된 요소의 수에 맞게 map의 크기는 늘어난다. 새로운 요소를 추가할 수 없는 것을 제외하면 `nil` map은 empty map과 동일하다.
+초기 용량은 map의 크기를 제한하지 않는다. `nil` map인 경우를 제외하면, map은 저장되는 항목의 수에 맞게 커진다. `nil` map은 요소를 추가할 수 없다는 점을 제외하면 빈 map과 동등하다.

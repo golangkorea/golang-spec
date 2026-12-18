@@ -1,29 +1,16 @@
 # [타입](#types)
 
-타입은 어떠한 값들의 집합과 그 값들에 대한 연산과 메서드로 이루어져 있다. 타입은 (타입 이름이 있다면)*타입 이름* 또는 이미 존재하는 타입들로 구성된 *타입 리터럴*을 사용하여 나타낼 수 있다.
+타입은 값의 집합과 그 값에 고유한 연산 및 메서드를 결정한다. 타입은 이름이 있는 경우 *타입 이름(type name)*으로 표기할 수 있으며, 제네릭 타입인 경우에는 뒤에 [타입 인자](/Expressions/instantiations.html)가 반드시 따라와야 한다. 또한 기존 타입들로부터 타입을 구성하는 *타입 리터럴(type literal)*을 사용하여 타입을 지정할 수도 있다.
 
-<pre>
-<a id="Type">Type</a>      = <a href="#TypeName">TypeName</a> | <a href="#TypeLit">TypeLit</a> | "(" <a href="#Type">Type</a> ")" .
-<a id="TypeName">TypeName</a>  = <a href="/Lexical%20elements/identifiers.html#identifier">identifier</a> | <a href="/Expressions/qualified_identifiers.html#QualifiedIdent">QualifiedIdent</a> .
-<a id="TypeLit">TypeLit</a>   = <a href="/Types/array_types.html#ArrayType">ArrayType</a> | <a href="/Types/struct_types.html#StructType">StructType</a> | <a href="/Types/pointer_types.html#PointerType">PointerType</a> | <a href="/Types/function_types.html#FunctionType">FunctionType</a> | <a href="/Types/interface_types.html#InterfaceType">InterfaceType</a> | <a href="/Types/slice_types.html#SliceType">SliceType</a> | <a href="/Types/map_types.html#MapType">MapType</a> | <a href="/Types/channel_types.html#ChannelType">ChannelType</a> .
+<pre class="ebnf">
+<a id="Type">Type</a>     = <a href="#TypeName">TypeName</a> [ <a href="#TypeArgs">TypeArgs</a> ] | <a href="#TypeLit">TypeLit</a> | "(" <a href="#Type">Type</a> ")" .
+<a id="TypeName">TypeName</a> = <a href="/Lexical%20elements/identifiers.html#identifier">identifier</a> | <a href="/Expressions/qualified_identifiers.html#QualifiedIdent">QualifiedIdent</a> .
+<a id="TypeArgs">TypeArgs</a> = "[" <a href="#TypeList">TypeList</a> [ "," ] "]" .
+<a id="TypeList">TypeList</a> = <a href="#Type">Type</a> { "," <a href="#Type">Type</a> } .
+<a id="TypeLit">TypeLit</a>  = <a href="/Types/array_types.html#ArrayType">ArrayType</a> | <a href="/Types/struct_types.html#StructType">StructType</a> | <a href="/Types/pointer_types.html#PointerType">PointerType</a> | <a href="/Types/function_types.html#FunctionType">FunctionType</a> | <a href="/Types/interface_types.html#InterfaceType">InterfaceType</a> |
+           <a href="/Types/slice_types.html#SliceType">SliceType</a> | <a href="/Types/map_types.html#MapType">MapType</a> | <a href="/Types/channel_types.html#ChannelType">ChannelType</a> .
 </pre>
 
-불리언, 숫자, string 타입의 경우 여러 타입 이름들을 가지는데 이들은 [미리 선언되어(predeclared)](/Declarations%20and%20scope/predeclared_identifiers.html) 있다. 그외에는 [타입 선언(type declarations)](/Declarations%20and%20scope/type_declarations.html)을 통해 타입이름을 지정할 수 있다. *합성 타입(Composite types)*-배열, struct, 포인터, 함수, interface, 슬라이스, map, 채널 타입-은 타입 리터럴을 이용해 만들 수 있다.
+언어는 특정 타입 이름들을 [미리 선언한다](/Declarations%20and%20scope/predeclared_identifiers.html). 그 외의 타입 이름들은 [타입 선언](/Declarations%20and%20scope/type_declarations.html)이나 [타입 매개변수 목록](/Declarations%20and%20scope/type_parameter_declarations.html)을 통해 도입된다. 배열, 구조체, 포인터, 함수, 인터페이스, 슬라이스, 맵, 채널 타입과 같은 *합성 타입(composite types)*은 타입 리터럴을 사용하여 구성할 수 있다.
 
-각각의 타입 `T`는 *내재 타입(underlying type)*을 가지고 있다: 만약 `T`가 사전에 선언(predeclared)된 불리언, 숫자, string 타입 중 하나거나 타입 리터럴이라면 내재 타입은 `T` 이다. 그 외의 경우, `T`의 내재 타입은 [타입 선언(type declarations)](/Declarations%20and%20scope/type_declarations.html)에서 `T`가 참조하는 타입의 내재 타입이다.
-
-```go
-type (
-    A1 = string
-    A2 = A1
-)
-
-type (
-    B1 string
-    B2 B1
-    B3 []B1
-    B4 B3
-)
-```
-
-`string`, `A1`, `A2`, `B1`, `B2`의 내재 타입은 `string`이다. `[]B1`, `B3`, `B4`의 내재 타입은 `[]B1`이다.
+[미리 선언된](/Declarations%20and%20scope/predeclared_identifiers.html) 타입(`any` 제외), [정의된 타입](/Declarations%20and%20scope/type_declarations.html#type-definitions), 그리고 [타입 매개변수](/Declarations%20and%20scope/type_parameter_declarations.html)를 *명명된 타입(named types)*이라고 부른다. [별칭](/Declarations%20and%20scope/type_declarations.html#alias-declarations) 선언에 주어진 타입이 명명된 타입인 경우, 그 별칭은 명명된 타입을 나타낸다. 모든 명명된 타입은 [서로 구별된다](/Properties%20of%20types%20and%20values/type_identity.html).

@@ -1,9 +1,9 @@
-# [논리적 연산자](#logical-operators)
+# [논리 연산자](#logical-operators)
 
-논리적 연산자들은 [불리언(boolean)](/Types/boolean_types.html) 값들에 적용되어 피연산자들과 같은 타입의 결괏값을 생산한다. 오른쪽 피연산자는 조건부로 평가된다.
+논리 연산자는 [불리언](/Types/boolean_types.html) 값에 적용되며 피연산자와 같은 타입의 결과를 반환한다. 왼쪽 피연산자가 평가된 다음, 조건이 요구하는 경우 오른쪽 피연산자가 평가된다.
 
-```go
-&&    조건적 AND    p && q  는  "p가 참이면 q값이 결괏값이고 그렇지 않으면 false"
-||    조건적 OR     p || q  는  "p가 참이면 true 그렇지 않으면 q값이 결괏값"
-!     NOT         !p      는  "p가 아닌 값"
-```
+<pre class="grammar">
+&amp;&amp;    conditional AND    p &amp;&amp; q  is  "if p then q else false"
+||    conditional OR     p || q  is  "if p then true else q"
+!     NOT                !p      is  "not p"
+</pre>

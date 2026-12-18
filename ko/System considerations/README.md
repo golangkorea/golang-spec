@@ -1,1 +1,1 @@
-# [시스템 관련 고려사항들](#system-considerations)
+# [시스템 관련 고려사항](#system-considerations)

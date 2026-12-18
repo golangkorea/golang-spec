@@ -1,45 +1,48 @@
 # [호출](#calls)
 
-함수 타입 `F`의 식 `f `에 대해서,
+[함수 타입](/Types/function_types.html) `F`의 식 `f`가 주어졌을 때,
 
 ```go
 f(a1, a2, … an)
 ```
 
-메서드`f`를 인자 `a1, a2, … an`로 호출한다. 특별한 경우 하나를 제외하고, 인자는 매개변수 `F` 타입에 [할당 가능](/Statements/assignments.html)해야 하고, 값이 하나로 나오는 식이어야 하며, 호출 직전에 평가된다. 식의 타입은 `F`의 결과 타입이다.  호출은, 메서드 리시버 타입의 선택자의 값이 메서드 자체로 지정되는 것 말고는 비슷하다.
+은 인자 `a1, a2, … an`으로 `f`를 호출한다. 하나의 특별한 경우를 제외하고, 인자들은 `F`의 매개변수 타입에 [할당 가능한](/Properties%20of%20types%20and%20values/assignability.html) 단일 값 식이어야 하며 함수가 호출되기 전에 평가된다. 이 식의 타입은 `F`의 결과 타입이다. 메서드 호출도 이와 비슷하지만, 메서드 자체가 해당 메서드의 리시버 타입 값 위의 선택자로 지정된다.
 
 ```go
-math.Atan2(x, y) // 함수 호출
+math.Atan2(x, y)  // 함수 호출
 var pt *Point
-pt.Scale(3.5) // 리시버 pt를 가지고 메서드 호출
+pt.Scale(3.5)     // 리시버 pt를 사용한 메서드 호출
 ```
 
-함수 호출에서, 함수값과 인자들은 [보통 순서](/Expressions/order_of_evaluation.html). 로 평가된다. 평가된 다음, 호출의 매개변수는 값으로 함수에 전달되고, 함수가 실행된다.
-함수의 반환 매개변수는 함수가 반환 될 때 호출한 함수에 값으로 전달된다.
+`f`가 제네릭 함수를 나타낸다면, 호출되거나 함수 값으로 사용되기 전에 반드시 [인스턴스화](/Expressions/instantiations.html)되어야 한다.
 
-`nil`인 함수값을 호출하면 [런타임 패닉](/Run-time%20panics/)이 유발된다.
+`f`의 타입이 [타입 매개변수](/Declarations%20and%20scope/type_parameter_declarations.html)인 경우, 그 타입 집합에 있는 모든 타입은 동일한 기저 타입을 가져야 하고 그 기저 타입은 함수 타입이어야 하며, 함수 호출은 그 타입에 대해 유효해야 한다.
 
-특별한 경우로, 메서드 또는 함수 `g`의 반환 값이 다른 함수 또는 메서드 `f`의 매개 변수와 같은 갯수이고 개별적으로 할당가능 하다면, `f(g(*parameters_of_g*))` 와 같은 호출은 `g`의 반환값을 `f` 의 매개변수에 순서대로 바인딩하여 `f`를 호출할 것이다. `f`가 호출 될 때, `g`의 호출 이외의 다른 매개변수가 있어서는 안 되고, `g`는 최소한 하나의 반환값이 있어야 한다. 만일 함수 `f`의 마지막 매개변수에 `...`가 있다면,  `g`의 반환값 중 보통 매개변수에 할당되고 난 다음 값들이 할당된다.
+함수 호출에서, 함수 값과 인자들은 [일반적인 순서](/Expressions/order_of_evaluation.html)로 평가된다. 평가된 후에는 매개변수와 결과를 포함한 함수의 [변수](/Variables/)를 위해 새로운 저장 공간이 할당된다. 그런 다음 호출의 인자들이 함수에 *전달(pass)*되는데, 이는 인자들이 대응하는 함수 매개변수에 [할당](/Statements/assignment_statements.html)됨을 뜻하며, 호출된 함수가 실행을 시작한다. 함수가 반환할 때 함수의 반환 매개변수는 호출자에게 다시 전달된다.
+
+`nil` 함수 값을 호출하면 [런타임 패닉](/Run-time%20panics/)이 발생한다.
+
+특별한 경우로, 함수 또는 메서드 `g`의 반환값들이 다른 함수 또는 메서드 `f`의 매개변수와 개수가 같고 각각 개별적으로 할당 가능하다면, 호출 `f(g(parameters_of_g))`는 `g`의 반환값들을 `f`의 매개변수에 순서대로 전달한 뒤 `f`를 호출한다. `f`의 호출에는 `g`의 호출 외에 다른 인자가 포함되어서는 안 되며, `g`는 최소한 하나의 반환값을 가져야 한다. `f`의 마지막 매개변수가 `...` 매개변수인 경우, 일반 매개변수에 할당된 후 남는 `g`의 반환값들이 그 매개변수에 할당된다.
 
 ```go
 func Split(s string, pos int) (string, string) {
-    return s[0:pos], s[pos:]
+	return s[0:pos], s[pos:]
 }
 
 func Join(s, t string) string {
-    return s + t
+	return s + t
 }
 
 if Join(Split(value, len(value)/2)) != value {
-    log.Panic("test fails")
+	log.Panic("test fails")
 }
 ```
 
-메서드 호출 `x.m()`는 (타입) `x`의 [메서드 집합](/Types/method_sets.html)에 `m`이 있고, 인자 목록이 `m`의 매개 변수 목록에 할당할 수 있을 때 유효하다. `x`가 [주소 지정이 가능](/Expressions/address_operators.html)하고 `&x`의 메서드 집합에 `m`이 있다면, `(&x).m()`를 `x.m()`로 줄여쓸 수 있다.
+메서드 호출 `x.m()`은 (`x` 타입의) [메서드 집합](/Properties%20of%20types%20and%20values/method_sets.html)이 `m`을 포함하고 인자 목록이 `m`의 매개변수 목록에 할당될 수 있으면 유효하다. `x`의 [주소를 취할 수 있고](/Expressions/address_operators.html) `&x`의 메서드 집합이 `m`을 포함하면, `x.m()`은 `(&x).m()`의 축약형이다:
 
 ```go
 var p Point
 p.Scale(3.5)
 ```
 
-따로 구분되는 메서드 타입이나 메서드 리터럴은 없다.
+별도의 메서드 타입은 없으며 메서드 리터럴도 없다.

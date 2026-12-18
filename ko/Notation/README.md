@@ -1,26 +1,29 @@
 # [표기법](#notation)
 
-문법은 Extended Backus-Naur Form (EBNF)를 사용해 명시된다:
+문법은 확장 배커스-나우르 표기법(Extended Backus-Naur Form, EBNF)의 [변형](https://en.wikipedia.org/wiki/Wirth_syntax_notation)을 사용하여 명시된다:
 
-```go
+<pre class="grammar">
+Syntax      = { Production } .
 Production  = production_name "=" [ Expression ] "." .
-Expression  = Alternative { "|" Alternative } .
-Alternative = Term { Term } .
-Term        = production_name | token [ "…" token ] | Group | Option | Repetition .
+Expression  = Term { "|" Term } .
+Term        = Factor { Factor } .
+Factor      = production_name | token [ "…" token ] | Group | Option | Repetition .
 Group       = "(" Expression ")" .
 Option      = "[" Expression "]" .
 Repetition  = "{" Expression "}" .
-```
+</pre>
 
-생성규칙은 용어들과 다음의 연산자들로 부터 우선 순위가 높은 순서대로 만들어진 표현식이다.
+생성 규칙(production)은 항(term)과 다음 연산자들을 우선순위가 높아지는 순서대로 조합하여 구성한 식이다:
 
-```go
+<pre class="grammar">
 |   alternation
 ()  grouping
-[]  option (0이나 1번)
-{}  repetition (0이나 n번)
-```
+[]  option (0 or 1 times)
+{}  repetition (0 to n times)
+</pre>
 
-어휘적인 토큰을 식별하기 위해 소문자로 구성된 생성규칙의 이름이 사용된다. 비말단기호는 케멀케이스로 표현된다. 어휘적인 토큰들은 큰 따옴표 `""`나 역 따옴표 <code>``</code>안에 묶는다.
+어휘적(종단, terminal) 토큰을 식별하기 위해 소문자로 된 생성 규칙 이름이 사용된다. 비종단 기호(non-terminal)는 CamelCase로 표기한다. 어휘 토큰은 큰따옴표 `""` 또는 역따옴표 `` `` ``로 묶는다.
 
-`a … b`의 형식은 `a`에서 `b`까지의 문자 집합을 선택할 수 있는 대안 문자들로 나타낸다. 또 수평 줄임표 `…`는 스펙문서의 다른 곳들에서 다양한 열거나 생략하는 코드 조각들을 나타내는데 비 공식적으로 사용된다. `…` 문자는 (세 문자인 ... 에 반하여) Go 언어의 토큰이 아니다.
+`a … b` 형식은 `a`부터 `b`까지의 문자 집합을 선택지로 나타낸다. 가로 줄임표 `…`는 명세의 다른 곳에서 더 이상 구체화하지 않는 다양한 열거나 코드 조각을 비공식적으로 나타내는 데에도 사용된다. (세 문자 `...`와 달리) 문자 `…`는 Go 언어의 토큰이 아니다.
+
+[[Go 1.xx](/Appendix/language_versions.html)] 형태의 링크는 설명된 언어 기능(또는 그 일부)이 언어 버전 1.xx에서 변경되었거나 추가되었음을 나타내므로 빌드하려면 최소한 해당 언어 버전이 필요하다. 자세한 내용은 [부록](/Appendix/)의 [연결된 절](/Appendix/language_versions.html)을 참조한다.
