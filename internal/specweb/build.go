@@ -235,7 +235,7 @@ func Build(rootDir, outDir, baseURL string) error {
 				GlossaryURL:    p.LangRel + "glossary.html",
 				ContentHTML:    template.HTML(rendered.HTML),
 				Headings:       rendered.Headings,
-				EditGitHubURL:  "https://github.com/golangkorea/golang-spec/edit/master/" + ed.book.Lang + "/" + encodeURLRel(p.RelMD),
+				EditGitHubURL:  "https://github.com/golangkorea/golang-spec/edit/main/" + ed.book.Lang + "/" + encodeURLRel(p.RelMD),
 				SearchJSONPath: p.RootRel + "search-" + ed.book.Lang + ".json",
 			}
 
@@ -281,7 +281,7 @@ func Build(rootDir, outDir, baseURL string) error {
 			AltLangLabel:   altLabel,
 			GlossaryURL:    "glossary.html",
 			GlossaryItems:  ed.glossary,
-			EditGitHubURL:  "https://github.com/golangkorea/golang-spec/edit/master/" + ed.book.Lang + "/GLOSSARY.md",
+			EditGitHubURL:  "https://github.com/golangkorea/golang-spec/edit/main/" + ed.book.Lang + "/GLOSSARY.md",
 			SearchJSONPath: "../search-" + ed.book.Lang + ".json",
 		}
 		if err := executeToFile(glossaryTmpl, "glossary.html", filepath.Join(outDir, ed.book.Lang, "glossary.html"), gData); err != nil {
