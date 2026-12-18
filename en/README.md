@@ -1,27 +1,22 @@
-# Go language specification translation project
+# The Go Programming Language Specification (golang-spec)
 
-The project aims to provide multiple translations of [Go Programming Language Specification](https://golang.org/ref/spec).
+This repository hosts the Korean translation and synchronized English reference of [The Go Programming Language Specification](https://go.dev/ref/spec) (**Language version go1.27**), maintained by **GDG Golang Korea**.
 
-## Introduction
+- **Live Web Viewer**: [golangkorea.github.io/golang-spec](https://golangkorea.github.io/golang-spec/)
+- **Repository**: [github.com/golangkorea/golang-spec](https://github.com/golangkorea/golang-spec)
+- **Official Source**: [go.dev/ref/spec](https://go.dev/ref/spec)
 
-Even the professional Go programmer, they need to read go lang specification document. Because it helps to more deeply understand Go language itself and makes clear its underlying concepts.
+## Structure
 
-Currently, The official go repo don’t support to multi language for spec document. As one of most passionate go lang community, we want to share it with translated version. To provide a better translation management and support multi language translation, we have integrated with Crowdin and Transifex platform.
+- `en/`: Synchronized directly from `https://go.dev/ref/spec` via `scripts/sync_en_spec.py` (19 chapters, 127 sections).
+- `ko/`: Complete Korean translation and glossary (`ko/GLOSSARY.md`) aligned 1-to-1 with `en/`.
+- `internal/specweb/`: Zero-dependency Go static site generator powering the GitHub Pages viewer.
 
-    We recommends to use Transifex platform for translations.
+## Contributing
 
-## How to contribute
+To suggest fixes, report typos, or propose terminology updates, please open an [issue](https://github.com/golangkorea/golang-spec/issues) or submit a pull request on GitHub, and verify locally with:
 
-If you want to participate in the translation, please visit our transifex project:
-
-https://www.transifex.com/golang-korea/go-specification/
-
-If translations are completed on translation platforms, they are merged in specific branch(crowdin/transifex branch) through github pull request.
-
-## Why we have two translation platform
-
-We have some issue to upload markdown files which have completed translation on Crowdin. Crowdin has not supported markdown upload yet. So, we need to introduce another translation platform to solve this issue.
-Contact
-
-If you want to create new language options for this project, please open an issue with description(language you want to open, and manager name) on issues.
-
+```sh
+python3 scripts/verify_spec.py
+go test -race -v ./...
+```
