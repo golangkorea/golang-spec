@@ -433,11 +433,11 @@ func formatInline(s, langRel string) string {
 		return putToken("<sup>" + html.EscapeString(m[1]) + "</sup>")
 	})
 
-	// 4. Version badges: [[Go 1.18](/Appendix/language_versions.html#go-118)]
+	// 4. Version references: [[Go 1.18](/Appendix/language_versions.html#go-118)]
 	work = versionBadgeRe.ReplaceAllStringFunc(work, func(match string) string {
 		m := versionBadgeRe.FindStringSubmatch(match)
 		href := rewriteURL(m[2], langRel)
-		return putToken(`<a class="version-badge" href="` + html.EscapeString(href) + `">` + html.EscapeString(m[1]) + `</a>`)
+		return putToken(`<a class="version-ref" href="` + html.EscapeString(href) + `">` + html.EscapeString(m[1]) + `</a>`)
 	})
 
 	// 5. Standard Markdown links

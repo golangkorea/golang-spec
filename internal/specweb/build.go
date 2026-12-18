@@ -137,17 +137,13 @@ func Build(rootDir, outDir, baseURL string) error {
 			continue
 		}
 		num++
-		preview := ch.Children
-		if len(preview) > 5 {
-			preview = preview[:5]
-		}
 		cards = append(cards, homeChapterCard{
 			Number:      num,
 			Title:       ch.Page.Title,
 			EnglishName: enChaptersByRel[ch.Page.RelMD],
 			URL:         "ko/" + ch.Page.URLRel,
 			Count:       1 + len(ch.Children),
-			Preview:     preview,
+			Preview:     ch.Children,
 		})
 	}
 
@@ -160,8 +156,8 @@ func Build(rootDir, outDir, baseURL string) error {
 	homeData := templateData{
 		Lang:           "ko",
 		IsKorean:       true,
-		PageTitle:      "Go 프로그래밍 언어 명세 (Go 1.27 한국어판) — GDG Golang Korea",
-		Description:    "Go 1.27 공식 언어 명세(The Go Programming Language Specification)의 한국어/영문 대조 웹 뷰어",
+		PageTitle:      "Go 프로그래밍 언어 명세 (Go 1.27 한국어판) · GDG Golang Korea",
+		Description:    "Go 1.27 공식 언어 사양(The Go Programming Language Specification) 한국어판과 영문 원문을 한곳에서 탐색합니다.",
 		Canonical:      baseURL,
 		RootRel:        "./",
 		LangRel:        "./ko/",
@@ -211,15 +207,15 @@ func Build(rootDir, outDir, baseURL string) error {
 				altLabel = "한국어"
 			}
 
-			pageTitle := p.Title + " — Go 1.27 언어 명세"
+			pageTitle := p.Title + " · Go 1.27 언어 명세"
 			if !isKo {
-				pageTitle = p.Title + " — Go 1.27 Language Specification"
+				pageTitle = p.Title + " · Go 1.27 Language Specification"
 			}
 			if p.IsRoot {
 				if isKo {
-					pageTitle = "소개 및 참여 안내 — Go 1.27 언어 명세"
+					pageTitle = "소개 및 참여 안내 · Go 1.27 언어 명세"
 				} else {
-					pageTitle = "Introduction & Contributing — Go 1.27 Language Specification"
+					pageTitle = "Introduction & Contributing · Go 1.27 Language Specification"
 				}
 			}
 
@@ -266,10 +262,10 @@ func Build(rootDir, outDir, baseURL string) error {
 		// Render glossary page
 		altGlossaryURL := "../" + ed.other.Lang + "/glossary.html"
 		altLabel := "English"
-		glossaryTitle := "용어집 (Glossary) — Go 1.27 언어 명세"
+		glossaryTitle := "용어집 (Glossary) · Go 1.27 언어 명세"
 		if !isKo {
 			altLabel = "한국어"
-			glossaryTitle = "Glossary — Go 1.27 Language Specification"
+			glossaryTitle = "Glossary · Go 1.27 Language Specification"
 		}
 		gData := templateData{
 			Lang:           ed.book.Lang,
@@ -306,7 +302,7 @@ func Build(rootDir, outDir, baseURL string) error {
 	notFoundData := templateData{
 		Lang:        "ko",
 		IsKorean:    true,
-		PageTitle:   "페이지를 찾을 수 없습니다 — Go 1.27 언어 명세",
+		PageTitle:   "페이지를 찾을 수 없습니다 · Go 1.27 언어 명세",
 		Description: "요청하신 페이지를 찾을 수 없습니다.",
 		Canonical:   baseURL,
 		RootRel:     "./",

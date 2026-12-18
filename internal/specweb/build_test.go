@@ -44,7 +44,7 @@ func TestRenderMarkdownEdgeCases(t *testing.T) {
 	}
 	checks := []string{
 		`<code>` + "`foo`" + `</code>`,
-		`<a class="version-badge" href="../Appendix/language_versions.html#go-118">Go 1.18</a>`,
+		`<a class="version-ref" href="../Appendix/language_versions.html#go-118">Go 1.18</a>`,
 		`&lt;script&gt;alert(1)&lt;/script&gt;`,
 		`<ol>`,
 		`<code class="language-go">x := 1`,

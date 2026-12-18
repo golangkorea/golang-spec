@@ -10,34 +10,35 @@
   <style>
     .glossary-filter {
       width: 100%;
-      padding: 10px 14px;
-      border-radius: 10px;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 8px;
       border: 1px solid var(--border-strong);
-      background: var(--bg-elev);
+      background: var(--surface);
       color: var(--ink);
       font-family: var(--font-sans);
-      font-size: 0.96rem;
-      margin-bottom: 22px;
+      font-size: var(--text-body);
+      margin-bottom: 24px;
       outline: none;
+      transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
     }
-    .glossary-filter:focus { border-color: var(--accent); }
-    .glossary-grid {
+    .glossary-filter:focus { border-color: var(--accent); background: var(--bg); }
+    .glossary-list {
       display: grid;
-      gap: 12px;
+      gap: 0;
     }
-    .glossary-card {
-      padding: 14px 18px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
+    .glossary-entry {
+      padding: 18px 0;
+      border-top: 1px solid var(--border);
     }
-    .glossary-card h2 {
+    .glossary-entry h2 {
       margin: 0 0 6px !important;
-      font-size: 1.05rem !important;
+      font-size: var(--text-body) !important;
       font-family: var(--font-mono);
+      font-weight: 700;
       color: var(--accent-text) !important;
     }
-    .glossary-card p:last-child { margin-bottom: 0; }
+    .glossary-entry p:last-child { margin-bottom: 0; }
   </style>
 </head>
 <body>
@@ -48,17 +49,26 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
         </button>
         <a class="brand-link" href="{{.RootRel}}index.html">
+          {{template "brand_mark" .}}
           <span>{{if .IsKorean}}Go 언어 명세{{else}}Go Language Spec{{end}}</span>
         </a>
-        <span class="brand-pill">{{.SpecVersion}}</span>
       </div>
       <div class="topbar-actions">
+        <a class="header-link" href="{{.GlossaryURL}}" aria-current="page">{{if .IsKorean}}용어집{{else}}Glossary{{end}}</a>
         <button type="button" class="search-trigger" data-open-search>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <span class="search-label">{{if .IsKorean}}검색{{else}}Search{{end}}</span>
           <span class="kbd">⌘K</span>
         </button>
-        <a class="nav-btn accent" href="{{.AltLangURL}}">{{.AltLangLabel}}</a>
+        <div class="seg-control" role="group" aria-label="{{if .IsKorean}}언어 전환{{else}}Language switch{{end}}">
+          {{if .IsKorean}}
+            <span class="seg-item active" aria-current="true">한국어</span>
+            <a class="seg-item" href="{{.AltLangURL}}">EN</a>
+          {{else}}
+            <a class="seg-item" href="{{.AltLangURL}}">한국어</a>
+            <span class="seg-item active" aria-current="true">EN</span>
+          {{end}}
+        </div>
         <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </button>
@@ -103,10 +113,10 @@
       <article class="prose">
         <h1>{{if .IsKorean}}용어집 (Glossary){{else}}Glossary{{end}}</h1>
         <p>{{if .IsKorean}}Go 1.27 한국어 명세 번역에 적용한 표준 용어 정의입니다.{{else}}Standardized terminology used throughout the Go 1.27 Language Specification.{{end}}</p>
-        <input id="glossary-filter" class="glossary-filter" type="search" placeholder="{{if .IsKorean}}용어 필터링... (예: type, 기저, 인스턴스화){{else}}Filter terms...{{end}}" />
-        <div class="glossary-grid" id="glossary-grid">
+        <input id="glossary-filter" class="glossary-filter" type="search" placeholder="{{if .IsKorean}}용어 필터링 (예: type, 기저, 인스턴스화){{else}}Filter terms...{{end}}" />
+        <div class="glossary-list" id="glossary-grid">
           {{range .GlossaryItems}}
-          <section class="glossary-card" id="{{.ID}}" data-term="{{.Term}}">
+          <section class="glossary-entry" id="{{.ID}}" data-term="{{.Term}}">
             <h2>{{.Term}}</h2>
             {{.Body}}
           </section>
@@ -123,7 +133,7 @@
   <script>
     (function() {
       var filter = document.getElementById('glossary-filter');
-      var cards = Array.prototype.slice.call(document.querySelectorAll('.glossary-card'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.glossary-entry'));
       if (!filter) return;
       filter.addEventListener('input', function() {
         var q = filter.value.trim().toLowerCase();

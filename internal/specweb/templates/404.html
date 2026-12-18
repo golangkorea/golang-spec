@@ -7,21 +7,29 @@
   {{template "head_assets" .}}
   <style>
     .not-found {
-      max-width: 620px;
-      margin: 90px auto;
-      padding: 0 20px;
-      text-align: center;
+      max-width: 560px;
+      margin: 96px auto;
+      padding: 0 24px;
     }
-    .not-found h1 { font-size: 2.5rem; margin-bottom: 12px; }
-    .not-found p { color: var(--muted); margin-bottom: 24px; }
+    .not-found h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 12px;
+    }
+    .not-found p { color: var(--muted); margin: 0 0 24px; }
     .not-found a {
-      display: inline-block;
-      padding: 10px 20px;
-      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 8px;
       background: var(--accent);
-      color: #fff;
+      color: #ffffff;
       font-weight: 700;
+      font-size: var(--text-sm);
     }
+    html[data-theme="dark"] .not-found a { color: #08121a; }
   </style>
 </head>
 <body>
