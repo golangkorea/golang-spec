@@ -2,9 +2,11 @@
 
 Constant expressions may contain only [constant](/Constants/) operands and are evaluated at compile time.
 
-Untyped boolean, numeric, and string constants may be used as operands wherever it is legal to use an operand of boolean, numeric, or string type, respectively. Except for shift operations, if the operands of a binary operation are different kinds of untyped constants, the operation and, for non-boolean operations, the result use the kind that appears later in this list: integer, rune, floating-point, complex. For example, an untyped integer constant divided by an untyped complex constant yields an untyped complex constant.
+Untyped boolean, numeric, and string constants may be used as operands wherever it is legal to use an operand of boolean, numeric, or string type, respectively.
 
-A constant [comparison](/Expressions/comparison_operators.html) always yields an untyped boolean constant. If the left operand of a constant [shift expression](/Expressions/operators.html) is an untyped constant, the result is an integer constant; otherwise it is a constant of the same type as the left operand, which must be of [integer type](/Types/numeric_types.html). Applying all other operators to untyped constants results in an untyped constant of the same kind (that is, a boolean, integer, floating-point, complex, or string constant).
+A constant [comparison](/Expressions/comparison_operators.html) always yields an untyped boolean constant. If the left operand of a constant [shift expression](/Expressions/operators.html) is an untyped constant, the result is an integer constant; otherwise it is a constant of the same type as the left operand, which must be of [integer type](/Types/numeric_types.html).
+
+Any other operation on untyped constants results in an untyped constant of the same kind; that is, a boolean, integer, floating-point, complex, or string constant. If the untyped operands of a binary operation (other than a shift) are of different kinds, the result is of the operand's kind that appears later in this list: integer, rune, floating-point, complex. For example, an untyped integer constant divided by an untyped complex constant yields an untyped complex constant.
 
 ```go
 const a = 2 + 3.0          // a == 5.0   (untyped floating-point constant)
@@ -26,7 +28,7 @@ const Δ = Σ + 2.0e-4       //            (untyped complex constant)
 const Φ = iota*1i - 1/1i   //            (untyped complex constant)
 ```
 
-Applying the built-in function complex to untyped integer, rune, or floating-point constants yields an untyped complex constant.
+Applying the built-in function `complex` to untyped integer, rune, or floating-point constants yields an untyped complex constant.
 
 ```go
 const ic = complex(0, c)   // ic == 3.75i  (untyped complex constant)
@@ -36,7 +38,7 @@ const iΘ = complex(0, Θ)   // iΘ == 1i     (type complex128)
 Constant expressions are always evaluated exactly; intermediate values and the constants themselves may require precision significantly larger than supported by any predeclared type in the language. The following are legal declarations:
 
 ```go
-const Huge = 1 << 100         // Huge == 1267650600228229401496703205376  (untyped integer constant))
+const Huge = 1 << 100         // Huge == 1267650600228229401496703205376  (untyped integer constant)
 const Four int8 = Huge >> 98  // Four == 4                                (type int8)
 ```
 
@@ -46,7 +48,7 @@ The divisor of a constant division or remainder operation must not be zero:
 3.14 / 0.0   // illegal: division by zero
 ```
 
-The values of typed constants must always be accurately representable as values of the constant type. The following constant expressions are illegal:
+The values of *typed* constants must always be accurately [representable](/Properties%20of%20types%20and%20values/representability.html) by values of the constant type. The following constant expressions are illegal:
 
 ```go
 uint(-1)     // -1 cannot be represented as a uint
@@ -56,7 +58,7 @@ Four * 300   // operand 300 cannot be represented as an int8 (type of Four)
 Four * 100   // product 400 cannot be represented as an int8 (type of Four)
 ```
 
-The mask used by the unary bitwise complement operator ^ matches the rule for non-constants: the mask is all 1s for unsigned constants and -1 for signed and untyped constants.
+The mask used by the unary bitwise complement operator `^` matches the rule for non-constants: the mask is all 1s for unsigned constants and -1 for signed and untyped constants.
 
 ```go
 ^1         // untyped integer constant, equal to -2

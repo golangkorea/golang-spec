@@ -2,7 +2,7 @@
 
 A "goto" statement transfers control to the statement with the corresponding label within the same function.
 
-<pre>
+<pre class="ebnf">
 <a id="GotoStmt">GotoStmt</a> = "goto" <a href="/Statements/labeled_statements.html#Label">Label</a> .
 </pre>
 

@@ -2,7 +2,7 @@
 
 A send statement sends a value on a channel. The channel expression must be of [channel type](/Types/channel_types.html), the channel direction must permit send operations, and the type of the value to be sent must be [assignable](/Properties%20of%20types%20and%20values/assignability.html) to the channel's element type.
 
-<pre>
+<pre class="ebnf">
 <a id="SendStmt">SendStmt</a> = <a href="#Channel">Channel</a> "&lt;-" <a href="/Expressions/operators.html#Expression">Expression</a> .
 <a id="Channel">Channel</a>  = <a href="/Expressions/operators.html#Expression">Expression</a> .
 </pre>
@@ -12,3 +12,5 @@ Both the channel and the value expression are evaluated before communication beg
 ```go
 ch <- 3  // send value 3 to channel ch
 ```
+
+If the type of the channel expression is a [type parameter](/Declarations%20and%20scope/type_parameter_declarations.html), all types in its type set must be channel types that permit send operations, they must all have the same element type, and the type of the value to be sent must be assignable to that element type.

@@ -1,6 +1,18 @@
 # [Method values](#method-values)
 
-If the expression `x` has static type `T` and `M` is in the [method set](/Types/method_sets.html) of type `T`, `x.M` is called a *method value*. The method value `x.M` is a function value that is callable with the same arguments as a method call of `x.M`. The expression `x` is evaluated and saved during the evaluation of the method value; the saved copy is then used as the receiver in any calls, which may be executed later.
+If the expression `x` has static type `T` and `M` is in the [method set](/Properties%20of%20types%20and%20values/method_sets.html) of type `T`, `x.M` is called a *method value*. The method value `x.M` is a function value that is callable with the same arguments as a method call of `x.M`. The expression `x` is evaluated and saved during the evaluation of the method value; the saved copy is then used as the receiver in any calls, which may be executed later.
+
+```go
+type S struct { *T }
+type T int
+func (t T) M() { print(t) }
+
+t := new(T)
+s := S{T: t}
+f := t.M                    // receiver *t is evaluated and stored in f
+g := s.M                    // receiver *(s.T) is evaluated and stored in g
+*t = 42                     // does not affect stored receivers in f and g
+```
 
 The type `T` may be an interface or non-interface type.
 

@@ -2,6 +2,6 @@
 
 The empty statement does nothing.
 
-<pre>
+<pre class="ebnf">
 <a id="EmptyStmt">EmptyStmt</a> = .
 </pre>

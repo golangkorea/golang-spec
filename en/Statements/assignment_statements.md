@@ -1,9 +1,11 @@
-# [Assignments](#assignments)
+# [Assignment statements](#assignment-statements)
 
-<pre>
+An *assignment* replaces the current value stored in a [variable](/Variables/) with a new value specified by an [expression](/Expressions/). An assignment statement may assign a single value to a single variable, or multiple values to a matching number of variables.
+
+<pre class="ebnf">
 <a id="Assignment">Assignment</a> = <a href="/Declarations%20and%20scope/constant_declarations.html#ExpressionList">ExpressionList</a> <a href="#assign_op">assign_op</a> <a href="/Declarations%20and%20scope/constant_declarations.html#ExpressionList">ExpressionList</a> .
-&nbsp;
-<a id="assign_op">assign_op</a> = [ <a href="/Expressions/operators.html#add_op">add_op</a> | <a href="/Expressions/operators.html#mul_op">mul_op</a> ] "=" .
+
+<a id="assign_op">assign_op</a>  = [ <a href="/Expressions/operators.html#add_op">add_op</a> | <a href="/Expressions/operators.html#mul_op">mul_op</a> ] "=" .
 </pre>
 
 Each left-hand side operand must be [addressable](/Expressions/address_operators.html), a map index expression, or (for `=` assignments only) the [blank identifier](/Declarations%20and%20scope/blank_identifier.html). Operands may be parenthesized.
@@ -15,7 +17,7 @@ a[i] = 23
 (k) = <-ch  // same as: k = <-ch
 ```
 
-An assignment operation `x` *op*`=` `y` where *op* is a binary [arithmetic operation](/Expressions/arithmetic_operators.html) is equivalent to `x` `=` `x` *op* `(y)` but evaluates `x` only once. The *op*`=` construct is a single token. In assignment operations, both the left- and right-hand expression lists must contain exactly one single-valued expression, and the left-hand expression must not be the blank identifier.
+An *assignment operation* `x` *op*`=` `y` where *op* is a binary [arithmetic operator](/Expressions/arithmetic_operators.html) is equivalent to `x` `=` `x` *op* `(y)` but evaluates `x` only once. The *op*`=` construct is a single token. In assignment operations, both the left- and right-hand expression lists must contain exactly one single-valued expression, and the left-hand expression must not be the blank identifier.
 
 ```go
 a[i] <<= 2
@@ -66,11 +68,26 @@ x = []int{3, 5, 7}
 for i, x[i] = range x {  // set i, x[2] = 0, x[0]
 	break
 }
-// after this loop, i == 0 and x == []int{3, 5, 3}
+// after this loop, i == 0 and x is []int{3, 5, 3}
 ```
 
 In assignments, each value must be [assignable](/Properties%20of%20types%20and%20values/assignability.html) to the type of the operand to which it is assigned, with the following special cases:
 
-  1. Any typed value may be assigned to the blank identifier.
-  2. If an untyped constant is assigned to a variable of interface type or the blank identifier, the constant is first [converted](/Expressions/conversions.html) to its [default type](/Constants/).
-  3. If an untyped boolean value is assigned to a variable of interface type or the blank identifier, it is first converted to type `bool`.
+1. Any typed value may be assigned to the blank identifier.
+2. If an untyped constant is assigned to a variable of interface type or the blank identifier, the constant is first implicitly [converted](/Expressions/conversions.html) to its [default type](/Constants/).
+3. If an untyped boolean value is assigned to a variable of interface type or the blank identifier, it is first implicitly converted to type `bool`.
+
+When a value is assigned to a variable, only the data that is stored in the variable is replaced. If the value contains a [reference](/Properties%20of%20types%20and%20values/representation_of_values.html), the assignment copies the reference but does not make a copy of the referenced data (such as the underlying array of a slice).
+
+```go
+var s1 = []int{1, 2, 3}
+var s2 = s1                    // s2 stores the slice descriptor of s1
+s1 = s1[:1]                    // s1's length is 1 but it still shares its underlying array with s2
+s2[0] = 42                     // setting s2[0] changes s1[0] as well
+fmt.Println(s1, s2)            // prints [42] [42 2 3]
+
+var m1 = make(map[string]int)
+var m2 = m1                    // m2 stores the map descriptor of m1
+m1["foo"] = 42                 // setting m1["foo"] changes m2["foo"] as well
+fmt.Println(m2["foo"])         // prints 42
+```

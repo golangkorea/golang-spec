@@ -2,9 +2,9 @@
 
 A package clause begins each source file and defines the package to which the file belongs.
 
-<pre>
-<a id="PackageClause">PackageClause</a>  = "package" <a href="#PackageName">PackageName</a> .
-<a id="PackageName">PackageName</a>    = <a href="/Lexical elements/identifiers.html#identifier">identifier</a> .
+<pre class="ebnf">
+<a id="PackageClause">PackageClause</a> = "package" <a href="#PackageName">PackageName</a> .
+<a id="PackageName">PackageName</a>   = <a href="/Lexical%20elements/identifiers.html#identifier">identifier</a> .
 </pre>
 
 The PackageName must not be the [blank identifier](/Declarations%20and%20scope/blank_identifier.html).

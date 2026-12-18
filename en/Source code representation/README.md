@@ -1,8 +1,8 @@
 # [Source code representation](#source-code-representation)
 
-Source code is Unicode text encoded in [UTF-8](http://en.wikipedia.org/wiki/UTF-8). The text is not canonicalized, so a single accented code point is distinct from the same character constructed from combining an accent and a letter; those are treated as two code points. For simplicity, this document will use the unqualified term *character* to refer to a Unicode code point in the source text.
+Source code is Unicode text encoded in [UTF-8](https://en.wikipedia.org/wiki/UTF-8). The text is not canonicalized, so a single accented code point is distinct from the same character constructed from combining an accent and a letter; those are treated as two code points. For simplicity, this document will use the unqualified term *character* to refer to a Unicode code point in the source text.
 
-Each code point is distinct; for instance, upper and lower case letters are different characters.
+Each code point is distinct; for instance, uppercase and lowercase letters are different characters.
 
 Implementation restriction: For compatibility with other tools, a compiler may disallow the NUL character (U+0000) in the source text.
 

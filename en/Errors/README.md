@@ -8,7 +8,7 @@ type error interface {
 }
 ```
 
-It is the conventional interface for representing an error condition, with the nil value representing no error. For instance, a function to read data from a file might be defined:
+It is the conventional interface for representing an error condition, with the nil value representing no error. For instance, a function to read data from a file might be declared:
 
 ```go
 func Read(f *File, b []byte) (n int, err error)

@@ -1,8 +1,8 @@
 # [Break statements](#break-statements)
 
-A "break" statement terminates execution of the innermost "[for](/Statements/for_statements.html)", "[switch](/Statements/switch_statements.html)", or "[select](/Statements/select_statements.html)" statement within the same function.
+A "break" statement terminates execution of the innermost ["for"](/Statements/for_statements.html), ["switch"](/Statements/switch_statements.html), or ["select"](/Statements/select_statements.html) statement within the same function.
 
-<pre>
+<pre class="ebnf">
 <a id="BreakStmt">BreakStmt</a> = "break" [ <a href="/Statements/labeled_statements.html#Label">Label</a> ] .
 </pre>
 

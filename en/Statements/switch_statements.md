@@ -1,8 +1,8 @@
 # [Switch statements](#switch-statements)
 
-"Switch" statements provide multi-way execution. An expression or type specifier is compared to the "cases" inside the "switch" to determine which branch to execute.
+"Switch" statements provide multi-way execution. An expression or type is compared to the "cases" inside the "switch" to determine which branch to execute.
 
-<pre>
+<pre class="ebnf">
 <a id="SwitchStmt">SwitchStmt</a> = <a href="#ExprSwitchStmt">ExprSwitchStmt</a> | <a href="#TypeSwitchStmt">TypeSwitchStmt</a> .
 </pre>
 
@@ -12,15 +12,15 @@ There are two forms: expression switches and type switches. In an expression swi
 
 In an expression switch, the switch expression is evaluated and the case expressions, which need not be constants, are evaluated left-to-right and top-to-bottom; the first one that equals the switch expression triggers execution of the statements of the associated case; the other cases are skipped. If no case matches and there is a "default" case, its statements are executed. There can be at most one default case and it may appear anywhere in the "switch" statement. A missing switch expression is equivalent to the boolean value `true`.
 
-<pre>
+<pre class="ebnf">
 <a id="ExprSwitchStmt">ExprSwitchStmt</a> = "switch" [ <a href="/Statements/#SimpleStmt">SimpleStmt</a> ";" ] [ <a href="/Expressions/operators.html#Expression">Expression</a> ] "{" { <a href="#ExprCaseClause">ExprCaseClause</a> } "}" .
 <a id="ExprCaseClause">ExprCaseClause</a> = <a href="#ExprSwitchCase">ExprSwitchCase</a> ":" <a href="/Blocks/#StatementList">StatementList</a> .
 <a id="ExprSwitchCase">ExprSwitchCase</a> = "case" <a href="/Declarations%20and%20scope/constant_declarations.html#ExpressionList">ExpressionList</a> | "default" .
 </pre>
 
-If the switch expression evaluates to an untyped constant, it is first [converted](/Expressions/conversions.html) to its [default type](/Constants/); if it is an untyped boolean value, it is first converted to type `bool`. The predeclared untyped value `nil` cannot be used as a switch expression.
+If the switch expression evaluates to an untyped constant, it is first implicitly [converted](/Expressions/conversions.html) to its [default type](/Constants/). The predeclared untyped value `nil` cannot be used as a switch expression. The switch expression type must be [comparable](/Expressions/comparison_operators.html).
 
-If a case expression is untyped, it is first [converted](/Expressions/conversions.html) to the type of the switch expression. For each (possibly converted) case expression `x` and the value `t` of the switch expression, `x == t` must be a valid [comparison](/Expressions/comparison_operators.html).
+If a case expression is untyped, it is first implicitly [converted](/Expressions/conversions.html) to the type of the switch expression. For each (possibly converted) case expression `x` and the value `t` of the switch expression, `x == t` must be a valid [comparison](/Expressions/comparison_operators.html).
 
 In other words, the switch expression is treated as if it were used to declare and initialize a temporary variable `t` without explicit type; it is that value of `t` against which each case expression `x` is tested for equality.
 
@@ -51,7 +51,7 @@ Implementation restriction: A compiler may disallow multiple case expressions ev
 
 ## [Type switches](#type-switches)
 
-A type switch compares types rather than values. It is otherwise similar to an expression switch. It is marked by a special switch expression that has the form of a [type assertion](/Expressions/type_assertions.html) using the reserved word `type` rather than an actual type:
+A type switch compares types rather than values. It is otherwise similar to an expression switch. It is marked by a special switch expression that has the form of a [type assertion](/Expressions/type_assertions.html) using the keyword `type` rather than an actual type:
 
 ```go
 switch x.(type) {
@@ -59,19 +59,18 @@ switch x.(type) {
 }
 ```
 
-Cases then match actual types `T` against the dynamic type of the expression `x`. As with type assertions, `x` must be of [interface type](/Types/interface_types.html), and each non-interface type `T` listed in a case must implement the type of `x`. The types listed in the cases of a type switch must all be [different](/Properties%20of%20types%20and%20values/type_identity.html).
+Cases then match actual types `T` against the dynamic type of the expression `x`. As with type assertions, `x` must be of [interface type](/Types/interface_types.html), but not a [type parameter](/Declarations%20and%20scope/type_parameter_declarations.html), and each non-interface type `T` listed in a case must implement the type of `x`. The types listed in the cases of a type switch must all be [different](/Properties%20of%20types%20and%20values/type_identity.html).
 
-<pre>
+<pre class="ebnf">
 <a id="TypeSwitchStmt">TypeSwitchStmt</a>  = "switch" [ <a href="/Statements/#SimpleStmt">SimpleStmt</a> ";" ] <a href="#TypeSwitchGuard">TypeSwitchGuard</a> "{" { <a href="#TypeCaseClause">TypeCaseClause</a> } "}" .
 <a id="TypeSwitchGuard">TypeSwitchGuard</a> = [ <a href="/Lexical%20elements/identifiers.html#identifier">identifier</a> ":=" ] <a href="/Expressions/primary_expressions.html#PrimaryExpr">PrimaryExpr</a> "." "(" "type" ")" .
 <a id="TypeCaseClause">TypeCaseClause</a>  = <a href="#TypeSwitchCase">TypeSwitchCase</a> ":" <a href="/Blocks/#StatementList">StatementList</a> .
-<a id="TypeSwitchCase">TypeSwitchCase</a>  = "case" <a href="#TypeList">TypeList</a> | "default" .
-<a id="TypeList">TypeList</a>        = <a href="/Types/#Type">Type</a> { "," <a href="/Types/#Type">Type</a> } .
+<a id="TypeSwitchCase">TypeSwitchCase</a>  = "case" <a href="/Types/#TypeList">TypeList</a> | "default" .
 </pre>
 
-The TypeSwitchGuard may include a [short variable declaration](/Declarations%20and%20scope/short_variable_declarations.html). When that form is used, the variable is declared at the beginning of the [implicit block](/Blocks/) in each clause. In clauses with a case listing exactly one type, the variable has that type; otherwise, the variable has the type of the expression in the TypeSwitchGuard.
+The TypeSwitchGuard may include a [short variable declaration](/Declarations%20and%20scope/short_variable_declarations.html). When that form is used, the variable is declared at the end of the TypeSwitchCase in the [implicit block](/Blocks/) of each clause. In clauses with a case listing exactly one type, the variable has that type; otherwise, the variable has the type of the expression in the TypeSwitchGuard.
 
-The type in a case may be [nil](/Declarations%20and%20scope/predeclared_identifiers.html); that case is used when the expression in the TypeSwitchGuard is a `nil` interface value. There may be at most one `nil` case.
+Instead of a type, a case may use the predeclared identifier [`nil`](/Declarations%20and%20scope/predeclared_identifiers.html); that case is selected when the expression in the TypeSwitchGuard is a `nil` interface value. There may be at most one `nil` case.
 
 Given an expression `x` of type `interface{}`, the following type switch:
 
@@ -116,6 +115,28 @@ if v == nil {
 		printString("don't know the type")
 	}
 }
+```
+
+A [type parameter](/Declarations%20and%20scope/type_parameter_declarations.html) or a [generic type](/Declarations%20and%20scope/type_declarations.html) may be used as a type in a case. If upon [instantiation](/Expressions/instantiations.html) that type turns out to duplicate another entry in the switch, the first matching case is chosen.
+
+```go
+func f[P any](x any) int {
+	switch x.(type) {
+	case P:
+		return 0
+	case string:
+		return 1
+	case []P:
+		return 2
+	case []byte:
+		return 3
+	default:
+		return 4
+	}
+}
+
+var v1 = f[string]("foo")   // v1 == 0
+var v2 = f[byte]([]byte{})  // v2 == 2
 ```
 
 The type switch guard may be preceded by a simple statement, which executes before the guard is evaluated.

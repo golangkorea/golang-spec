@@ -1,10 +1,10 @@
 # [Method expressions](#method-expressions)
 
-If `M` is in the [method set](/Types/method_sets.html) of type `T`, `T.M` is a function that is callable as a regular function with the same arguments as `M` prefixed by an additional argument that is the receiver of the method.
+If `M` is in the [method set](/Properties%20of%20types%20and%20values/method_sets.html) of type `T`, `T.M` is a function that is callable as a regular function with the same arguments as `M` prefixed by an additional argument that is the receiver of the method.
 
-<pre>
-<a id="MethodExpr">MethodExpr</a>    = <a href="#ReceiverType">ReceiverType</a> "." <a href="/Types/interface_types.html#MethodName">MethodName</a> .
-<a id="ReceiverType">ReceiverType</a>  = <a href="/Types/#TypeName">TypeName</a> | "(" "*" <a href="/Types/#TypeName">TypeName</a> ")" | "(" <a href="#ReceiverType">ReceiverType</a> ")" .
+<pre class="ebnf">
+<a id="MethodExpr">MethodExpr</a>   = <a href="#ReceiverType">ReceiverType</a> "." <a href="/Types/interface_types.html#MethodName">MethodName</a> .
+<a id="ReceiverType">ReceiverType</a> = <a href="/Types/#Type">Type</a> .
 </pre>
 
 Consider a struct type `T` with two methods, `Mv`, whose receiver is of type `T`, and `Mp`, whose receiver is of type `*T`.

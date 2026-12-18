@@ -1,8 +1,8 @@
 # [Go statements](#go-statements)
 
-A "go" statement starts the execution of a function call as an independent concurrent thread of control, or goroutine, within the same address space.
+A "go" statement starts the execution of a function call as an independent concurrent thread of control, or *goroutine*, within the same address space.
 
-<pre>
+<pre class="ebnf">
 <a id="GoStmt">GoStmt</a> = "go" <a href="/Expressions/operators.html#Expression">Expression</a> .
 </pre>
 
