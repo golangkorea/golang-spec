@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{.PageTitle}}</title>
+  {{template "head_assets" .}}
+  <style>
+    .not-found {
+      max-width: 620px;
+      margin: 90px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+    .not-found h1 { font-size: 2.5rem; margin-bottom: 12px; }
+    .not-found p { color: var(--muted); margin-bottom: 24px; }
+    .not-found a {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main class="not-found">
+    <h1>404</h1>
+    <p>요청하신 Go 언어 명세 페이지를 찾을 수 없습니다.</p>
+    <a href="{{.RootRel}}index.html">홈으로 돌아가기</a>
+  </main>
+</body>
+</html>

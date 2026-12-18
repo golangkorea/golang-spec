@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{.PageTitle}}</title>
+  <meta name="description" content="{{.Description}}" />
+  <link rel="canonical" href="{{.Canonical}}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{{.PageTitle}}" />
+  <meta property="og:description" content="{{.Description}}" />
+  <meta property="og:url" content="{{.Canonical}}" />
+  {{template "head_assets" .}}
+  <style>
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 56px 20px 44px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-tint);
+      color: var(--accent-text);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      color: var(--ink);
+    }
+    .hero-lead {
+      max-width: 68ch;
+      font-size: 1.08rem;
+      color: var(--ink-soft);
+      margin: 0 0 28px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.96rem;
+      transition: background 150ms, transform 150ms;
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.96rem;
+      transition: border-color 150ms, background 150ms;
+    }
+    .btn-secondary:hover { border-color: var(--accent); background: var(--surface); }
+
+    .home-section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-sub { font-size: 0.9rem; color: var(--muted); }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .hl-card {
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+    }
+    .hl-ver {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--badge-bg);
+      color: var(--badge-ink);
+      margin-bottom: 8px;
+    }
+    .hl-card h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 700; }
+    .hl-card p { margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
+    .hl-card code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .chap-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 18px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      transition: border-color 150ms, transform 150ms;
+    }
+    .chap-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .chap-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .chap-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-text);
+      background: var(--accent-tint);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .chap-count { font-size: 0.78rem; color: var(--muted); }
+    .chap-card-title { font-size: 1.08rem; font-weight: 800; color: var(--ink); }
+    .chap-card-en { font-size: 0.82rem; color: var(--muted); }
+    .chap-sublinks {
+      list-style: none;
+      margin: 4px 0 0;
+      padding: 10px 0 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .chap-sublinks a {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+    .chap-sublinks a:hover { color: var(--accent); text-decoration: underline; }
+
+    .site-footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .site-footer a { color: var(--accent); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-link" href="index.html">
+          <span>GDG Golang Korea · Go 언어 명세</span>
+        </a>
+        <span class="brand-pill">{{.SpecVersion}}</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="search-trigger" data-open-search>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-label">명세 검색</span>
+          <span class="kbd">⌘K</span>
+        </button>
+        <a class="nav-btn" href="ko/glossary.html">용어집</a>
+        <a class="nav-btn accent" href="en/index.html">English</a>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="테마 전환" title="라이트/다크 테마 전환">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-badge">Language version go1.27 · {{.TotalSections}}개 전체 섹션 최신화 완료</div>
+    <h1>Go 프로그래밍 언어 명세</h1>
+    <p class="hero-lead">
+      공식 <a href="https://go.dev/ref/spec" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">Go Language Specification (go1.27)</a>을 기반으로 GDG Golang Korea 커뮤니티가 번역·교정한 한국어/영문 대조 레퍼런스입니다.
+      제네릭(Go 1.18), 내장 함수·타입 추론(Go 1.21), 루프 변수·이터레이터(Go 1.22–1.23), 제네릭 타입 별칭(Go 1.24), 제네릭 메서드와 필드 선택자 리터럴 키(Go 1.27)까지 모두 반영했습니다.
+    </p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="ko/Introduction/index.html">한국어 명세 읽기 →</a>
+      <a class="btn-secondary" href="en/Introduction/index.html">English Spec 읽기</a>
+      <a class="btn-secondary" href="ko/glossary.html">한글 용어집 (Glossary)</a>
+      <a class="btn-secondary" href="ko/index.html">기여 가이드</a>
+    </div>
+  </section>
+
+  <section class="home-section">
+    <div class="section-head">
+      <h2>Go 1.9 → Go 1.27 주요 언어 변경 사항</h2>
+      <a href="ko/Appendix/language_versions.html" style="color:var(--accent);font-weight:700;font-size:0.9rem;">언어 버전 부록 전체 보기 →</a>
+    </div>
+    <div class="highlights-grid">
+      <a class="hl-card" href="ko/Lexical%20elements/integer_literals.html">
+        <span class="hl-ver">Go 1.13 – 1.17</span>
+        <h3>숫자 리터럴 &amp; unsafe 확장</h3>
+        <p>2진/8진 리터럴(<code>0b</code>, <code>0o</code>), 밑줄 구분자(<code>_</code>), 16진 부동 소수점, 부호 있는 시프트 횟수, <code>unsafe.Add</code> / <code>Slice</code>가 도입되었습니다.</p>
+      </a>
+      <a class="hl-card" href="ko/Declarations%20and%20scope/type_parameter_declarations.html">
+        <span class="hl-ver">Go 1.18 – 1.21</span>
+        <h3>제네릭, 타입 집합 &amp; 타입 추론</h3>
+        <p>타입 매개변수, 일반 인터페이스(<code>~T</code>, 합집합), <code>any</code>/<code>comparable</code>, 내장 함수 <code>min</code>/<code>max</code>/<code>clear</code>, 확장된 타입 추론이 추가되었습니다.</p>
+      </a>
+      <a class="hl-card" href="ko/Statements/for_statements.html">
+        <span class="hl-ver">Go 1.22 – 1.24</span>
+        <h3>루프 변수, 이터레이터 &amp; 제네릭 별칭</h3>
+        <p>반복별 루프 변수 스코프, 정수 <code>range</code>, 이터레이터 함수 <code>range</code>, 그리고 타입 매개변수를 갖는 제네릭 타입 별칭이 지원됩니다.</p>
+      </a>
+      <a class="hl-card" href="ko/Declarations%20and%20scope/method_declarations.html">
+        <span class="hl-ver">Go 1.27</span>
+        <h3>제네릭 메서드 &amp; 향상된 추론</h3>
+        <p>메서드 선언의 타입 매개변수 지원, 모든 함수 할당 문맥에서의 타입 추론, 구조체 리터럴의 중첩 필드 선택자 키를 다룹니다.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="home-section" style="padding-top: 8px;">
+    <div class="section-head">
+      <h2>전체 목차 (19개 장 · {{.TotalSections}}개 섹션)</h2>
+      <span class="section-sub">원하는 장을 클릭하면 바로 한국어 명세로 이동합니다.</span>
+    </div>
+    <div class="chapters-grid">
+      {{range .Chapters}}
+      <div class="chap-card">
+        <div class="chap-card-top">
+          <span class="chap-num">{{printf "%02d" .Number}}</span>
+          <span class="chap-count">{{.Count}}개 섹션</span>
+        </div>
+        <a href="{{.URL}}">
+          <div class="chap-card-title">{{.Title}}</div>
+          <div class="chap-card-en">{{.EnglishName}}</div>
+        </a>
+        {{if .Preview}}
+        <ul class="chap-sublinks">
+          {{range .Preview}}
+          <li><a href="ko/{{.URLRel}}">{{.Title}}</a></li>
+          {{end}}
+        </ul>
+        {{end}}
+      </div>
+      {{end}}
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div>GDG Golang Korea · <a href="https://github.com/golangkorea/golang-spec" target="_blank" rel="noopener noreferrer">golangkorea/golang-spec</a></div>
+    <div>원문: <a href="https://go.dev/ref/spec" target="_blank" rel="noopener noreferrer">go.dev/ref/spec</a> (go1.27)</div>
+  </footer>
+
+  {{template "search_modal" .}}
+  {{template "body_scripts" .}}
+</body>
+</html>

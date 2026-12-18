@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="{{.Lang}}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{.PageTitle}}</title>
+  <meta name="description" content="{{.Description}}" />
+  <link rel="canonical" href="{{.Canonical}}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="{{.PageTitle}}" />
+  <meta property="og:description" content="{{.Description}}" />
+  <meta property="og:url" content="{{.Canonical}}" />
+  {{template "head_assets" .}}
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="{{if .IsKorean}}목차 열기{{else}}Open table of contents{{end}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <a class="brand-link" href="{{.RootRel}}index.html">
+          <span>{{if .IsKorean}}Go 언어 명세{{else}}Go Language Spec{{end}}</span>
+        </a>
+        <span class="brand-pill">{{.SpecVersion}}</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="search-trigger" data-open-search>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-label">{{if .IsKorean}}검색{{else}}Search{{end}}</span>
+          <span class="kbd">⌘K</span>
+        </button>
+        <a class="nav-btn" href="{{.GlossaryURL}}">{{if .IsKorean}}용어집{{else}}Glossary{{end}}</a>
+        <a class="nav-btn accent" href="{{.AltLangURL}}">{{.AltLangLabel}}</a>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="{{if .IsKorean}}명세 목차{{else}}Specification contents{{end}}">
+      <ul class="sidebar-section-list">
+        {{range .Book.Chapters}}
+        {{$open := isCurrentChapter . $.Page}}
+        <li class="chap-item{{if $open}} open{{end}}">
+          <div class="chap-row">
+            <a class="chap-link{{if eq .Page.RelMD $.Page.RelMD}} active{{end}}" href="{{$.LangRel}}{{.Page.URLRel}}">{{.Page.Title}}</a>
+            {{if .Children}}
+            <button type="button" class="chap-toggle" aria-label="Toggle chapter">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            {{end}}
+          </div>
+          {{if .Children}}
+          <ul class="sub-list">
+            {{range .Children}}
+            <li>
+              <a class="sub-link{{if eq .RelMD $.Page.RelMD}} active{{end}}" href="{{$.LangRel}}{{.URLRel}}">{{.Title}}</a>
+            </li>
+            {{end}}
+          </ul>
+          {{end}}
+        </li>
+        {{end}}
+      </ul>
+    </aside>
+
+    <main class="doc-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="{{.RootRel}}index.html">{{if .IsKorean}}홈{{else}}Home{{end}}</a>
+        <span>/</span>
+        <a href="{{.LangRel}}index.html">{{if .IsKorean}}한국어{{else}}English{{end}}</a>
+        {{if not .Page.IsRoot}}
+          <span>/</span>
+          <span>{{.Page.ChapterTitle}}</span>
+          {{if not .Page.IsChapter}}
+            <span>/</span>
+            <span>{{.Page.Title}}</span>
+          {{end}}
+        {{end}}
+      </nav>
+
+      <article class="prose">
+        {{.ContentHTML}}
+      </article>
+
+      <nav class="pager" aria-label="Section navigation">
+        <div>
+          {{if .Page.Prev}}
+          <a class="pager-card prev" href="{{.LangRel}}{{.Page.Prev.URLRel}}">
+            <span class="pager-dir">← {{if .IsKorean}}이전{{else}}Previous{{end}}</span>
+            <span class="pager-title">{{.Page.Prev.Title}}</span>
+          </a>
+          {{end}}
+        </div>
+        <div>
+          {{if .Page.Next}}
+          <a class="pager-card next" href="{{.LangRel}}{{.Page.Next.URLRel}}">
+            <span class="pager-dir">{{if .IsKorean}}다음{{else}}Next{{end}} →</span>
+            <span class="pager-title">{{.Page.Next.Title}}</span>
+          </a>
+          {{end}}
+        </div>
+      </nav>
+
+      <footer class="doc-meta-footer">
+        <span>GDG Golang Korea · {{.SpecVersion}}</span>
+        <div class="doc-meta-links">
+          <a href="{{.EditGitHubURL}}" target="_blank" rel="noopener noreferrer">{{if .IsKorean}}GitHub에서 수정 제안{{else}}Edit on GitHub{{end}}</a>
+          <a href="https://go.dev/ref/spec" target="_blank" rel="noopener noreferrer">{{if .IsKorean}}공식 Go 1.27 원문 보기{{else}}Official go.dev/ref/spec{{end}}</a>
+        </div>
+      </footer>
+    </main>
+
+    <aside class="toc-aside" aria-label="On this page">
+      {{if .Headings}}
+      <div class="toc-title">{{if .IsKorean}}이 페이지 목차{{else}}On this page{{end}}</div>
+      <ul class="toc-list">
+        {{range .Headings}}
+        <li><a href="#{{.ID}}">{{.Title}}</a></li>
+        {{end}}
+      </ul>
+      {{end}}
+    </aside>
+  </div>
+
+  {{template "search_modal" .}}
+  {{template "body_scripts" .}}
+</body>
+</html>
